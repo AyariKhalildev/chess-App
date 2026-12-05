@@ -1,3 +1,4 @@
+import 'package:chess_app/screens/game_play_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -17,72 +18,10 @@ class chessApp extends StatelessWidget {
       
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: MyHomePage(),
+      home: GamePlayScreen(),
     );
   }
 }
 
-class MyHomePage extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    // TODO: implement build
-    return Scaffold(
-      backgroundColor: Colors.grey,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Text("Player 1",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16
-                ),
-                ),
-                Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text("00:00",
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                  ),
-                  ),
-                )
-              ],
-            ),
-            SizedBox(
-              height: MediaQuery.heightOf(context) * 0.8
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [Text("Player 2",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16
-                )
-                ),
-                
-                Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text("00:00",
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                  ),
-                )
-              )
-              ])
-          ],
-        )
-      ),
-    );
-  }
-}
+
 
