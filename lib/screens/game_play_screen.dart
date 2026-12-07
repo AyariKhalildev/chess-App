@@ -10,30 +10,46 @@ class GamePlayScreen extends StatefulWidget{
 }
 class GamePlayScreenState extends State<GamePlayScreen>{
   ChessTimer Player1Timer = ChessTimer(minutesLeft: 2,secondsLeft: 0);
+  ChessTimer Player2Timer = ChessTimer(minutesLeft: 2, secondsLeft: 0);
+  bool isWhiteTurn = true; 
   AudioPlayer audioPlayer = AudioPlayer();
   List<List<bool>> board = List.generate(
     8, 
     (ind) => List.filled(8, ind <= 1 || ind >= 6));
     void TimerCountdown(){
       Timer.periodic(Duration(seconds: 1), (time) async {
-        if(Player1Timer.secondsLeft != 0 || Player1Timer.minutesLeft != 0){
-          if(Player1Timer.minutesLeft == 1 && Player1Timer.secondsLeft == 0){
-            await audioPlayer.play(AssetSource("soundEffects/timerSoundEffect.mp3"));
+          if(Player1Timer.secondsLeft != 0 || Player1Timer.minutesLeft != 0){
+            if((Player1Timer.minutesLeft == 1 && Player1Timer.secondsLeft == 0) || (Player2Timer.minutesLeft == 1 && Player2Timer.secondsLeft == 0) ){
+              await audioPlayer.play(AssetSource("soundEffects/timerSoundEffect.mp3"));
+            }
+            setState(() {
+              if(isWhiteTurn){
+                if(Player1Timer.secondsLeft == 0){
+                  Player1Timer.secondsLeft = 59;
+                  Player1Timer.minutesLeft--;
+                }
+                else{
+                  Player1Timer.secondsLeft--;
+                }
+              }
+              else{
+                  if(Player2Timer.secondsLeft == 0){
+                    Player2Timer.secondsLeft = 59;
+                    Player2Timer.minutesLeft--;
+                  }
+                  else{
+                    Player2Timer.secondsLeft--;
+                  }
+              }
+            });
           }
-          setState(() {
-            if(Player1Timer.secondsLeft == 0){
-              Player1Timer.secondsLeft = 59;
-              Player1Timer.minutesLeft--;
-            }
-            else{
-              Player1Timer.secondsLeft--;
-            }
-          });
-        }else{
-          time.cancel();
-        }
+        });
+      }
+    void switchTurn(){
+      setState(() {
+        isWhiteTurn = !isWhiteTurn;
       });
-    }  
+    }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -52,13 +68,14 @@ class GamePlayScreenState extends State<GamePlayScreen>{
                 ),
                 Container(
                   decoration: BoxDecoration(
-                    color:  Colors.white,
+                    color: Player2Timer.minutesLeft == 0 ? Colors.redAccent : Colors.white,
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: Text("00:00",
+                  child: Text(Player2Timer.getTimeFormat(),
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
+                    color: Player2Timer.minutesLeft == 0 ? Colors.white : Colors.black
                   ),
                   ),
                 )
@@ -123,7 +140,33 @@ class GamePlayScreenState extends State<GamePlayScreen>{
                   print("timer started");
                   TimerCountdown();
                 },
-              )
+              ),
+              SizedBox(
+                height: 20,
+              ),
+              /*GestureDetector(
+                onTap: () {
+                  switchTurn();
+                  print("the current turn is ${isWhiteTurn ?  "white" : "black"}");
+                },
+                child: Container(
+                  height: 30,
+                  width: 200,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    color: Colors.black
+                  ),
+                  child: Text(
+                    "switch turns",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white
+                    ),
+                    textAlign: TextAlign.center,
+                    ),
+                ),
+              )*/
           ],
         )
       ),
