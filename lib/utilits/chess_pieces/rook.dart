@@ -1,4 +1,4 @@
-import 'package:chess_app/chess_pieces/chess_piece.dart';
+import 'package:chess_app/utilits/chess_pieces/chess_piece.dart';
 
 class Rook extends ChessPiece {
   Rook({

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
-import 'package:chess_app/chessTimer/chess_timer.dart';
+import 'package:chess_app/utilits/chessTimer/chess_timer.dart';
 import 'package:flutter/material.dart';
 
 class GamePlayScreen extends StatefulWidget{
