@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ffi';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:chess_app/utilits/chessTimer/chess_timer.dart';
@@ -11,43 +12,59 @@ class GamePlayScreen extends StatefulWidget{
 class GamePlayScreenState extends State<GamePlayScreen>{
   ChessTimer Player1Timer = ChessTimer(minutesLeft: 2,secondsLeft: 0);
   ChessTimer Player2Timer = ChessTimer(minutesLeft: 2, secondsLeft: 0);
-  bool isWhiteTurn = true; 
+  bool isGameStarted = false;
+  bool isWhiteTurn = true;
+  
+  bool isGamePaused = false; 
   AudioPlayer audioPlayer = AudioPlayer();
   List<List<bool>> board = List.generate(
     8, 
     (ind) => List.filled(8, ind <= 1 || ind >= 6));
     void TimerCountdown(){
+      if(!isGameStarted){
+        setState(() {
+          isGameStarted = true;
+        });
+      }
       Timer.periodic(Duration(seconds: 1), (time) async {
-          if(Player1Timer.secondsLeft != 0 || Player1Timer.minutesLeft != 0){
-            if((Player1Timer.minutesLeft == 1 && Player1Timer.secondsLeft == 0) || (Player2Timer.minutesLeft == 1 && Player2Timer.secondsLeft == 0) ){
-              await audioPlayer.play(AssetSource("soundEffects/timerSoundEffect.mp3"));
-            }
-            setState(() {
-              if(isWhiteTurn){
-                if(Player1Timer.secondsLeft == 0){
-                  Player1Timer.secondsLeft = 59;
-                  Player1Timer.minutesLeft--;
-                }
-                else{
-                  Player1Timer.secondsLeft--;
-                }
+          if(!isGamePaused){
+
+            if(Player1Timer.secondsLeft != 0 || Player1Timer.minutesLeft != 0){
+              if((Player1Timer.minutesLeft == 1 && Player1Timer.secondsLeft == 0) || (Player2Timer.minutesLeft == 1 && Player2Timer.secondsLeft == 0) ){
+                await audioPlayer.play(AssetSource("soundEffects/timerSoundEffect.mp3"));
               }
-              else{
-                  if(Player2Timer.secondsLeft == 0){
-                    Player2Timer.secondsLeft = 59;
-                    Player2Timer.minutesLeft--;
+              setState(() {
+                if(isWhiteTurn){
+                  if(Player1Timer.secondsLeft == 0){
+                    Player1Timer.secondsLeft = 59;
+                    Player1Timer.minutesLeft--;
                   }
                   else{
-                    Player2Timer.secondsLeft--;
+                    Player1Timer.secondsLeft--;
                   }
-              }
-            });
+                }
+                else{
+                    if(Player2Timer.secondsLeft == 0){
+                      Player2Timer.secondsLeft = 59;
+                      Player2Timer.minutesLeft--;
+                    }
+                    else{
+                      Player2Timer.secondsLeft--;
+                    }
+                }
+              });
+            }
           }
         });
       }
     void switchTurn(){
       setState(() {
         isWhiteTurn = !isWhiteTurn;
+      });
+    }
+    void switchTheGameState(){
+      setState(() {
+        isGamePaused = !isGamePaused;
       });
     }
   @override
@@ -166,7 +183,33 @@ class GamePlayScreenState extends State<GamePlayScreen>{
                     textAlign: TextAlign.center,
                     ),
                 ),
-              )*/
+              ),
+              SizedBox(
+                height: 20,
+              ),*/
+              if(isGameStarted)
+              GestureDetector(
+                onTap: () {
+                  switchTheGameState();
+                },
+                child: Container(
+                  height: 30,
+                  width: 200,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    color: Colors.black
+                  ),
+                  child: Text(
+                    isGamePaused ? "continue the game":"pause the game",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white
+                    ),
+                    textAlign: TextAlign.center,
+                    ),
+                ),
+              )
           ],
         )
       ),
