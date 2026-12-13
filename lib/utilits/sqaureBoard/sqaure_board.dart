@@ -1,14 +1,17 @@
+import 'package:chess_app/main.dart';
+import 'package:chess_app/utilits/chess_pieces/chess_piece.dart';
 import 'package:flutter/material.dart';
-
+import 'package:chess_app/utilits/chess_pieces/chess_piece.dart';
 class SqaureBoard extends StatelessWidget{
   int row;
   int col;
   bool isWhiteSquare; 
-
+  ChessPiece piece;
   SqaureBoard({
     required this.row,
     required this.col,
     required this.isWhiteSquare,
+    required this.piece
 
   });
  
@@ -17,9 +20,9 @@ class SqaureBoard extends StatelessWidget{
   }
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     return Container(
       color: isWhiteSquare ? Colors.white : Colors.black,
+      child: Image.asset(piece.piecePath),
       
     );
   }

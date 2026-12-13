@@ -1,8 +1,9 @@
+import 'package:chess_app/utilits/chess_pieces/chess_piece.dart';
+import 'package:chess_app/utilits/chess_pieces/pawn.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter/material.dart';
 import '../sqaureBoard/sqaure_board.dart';
 class ChessBoard extends StatefulWidget{
-  bool isWhite = false;
   @override
   State<ChessBoard> createState() => ChessBoardState();
 }
@@ -23,7 +24,11 @@ class  ChessBoardState extends State<ChessBoard>{
           final int row = index ~/ 8;
           final int col = index % 8;
           final bool isWhite = (row + col) % 2 == 0;
-          SqaureBoard sqaure = SqaureBoard(row: row,col : col,isWhiteSquare: isWhite);
+
+          
+          Pawn pawn = Pawn(isWhite: isWhite, rowPos: row, colPos: col);
+          
+          SqaureBoard sqaure = SqaureBoard(row: row,col : col,isWhiteSquare: isWhite, piece : pawn);
           return GestureDetector(
             onTap: () {
              print(sqaure.getBoardPostion(row, col));
