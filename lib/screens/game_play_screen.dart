@@ -3,6 +3,7 @@ import 'dart:ffi';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:chess_app/utilits/chessTimer/chess_timer.dart';
+import 'package:chess_app/utilits/chess_board/chess_board.dart';
 import 'package:flutter/material.dart';
 
 class GamePlayScreen extends StatefulWidget{
@@ -101,10 +102,11 @@ class GamePlayScreenState extends State<GamePlayScreen>{
             SizedBox(
               height: 20
             ),
-            Image.asset(
+            /*Image.asset(
               "assets/ChessAssets/chess_boards/board.png",
               
-              ),
+              ),*/
+            ChessBoard(),
             SizedBox(
               height: 20,
             ),

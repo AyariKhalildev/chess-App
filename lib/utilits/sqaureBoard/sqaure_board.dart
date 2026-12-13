@@ -1,15 +1,26 @@
+import 'package:flutter/material.dart';
 
-
-class SqaureBoard {
+class SqaureBoard extends StatelessWidget{
   int row;
   int col;
-  bool isWhiteSquare;
-  String position;
+  bool isWhiteSquare; 
 
   SqaureBoard({
     required this.row,
     required this.col,
     required this.isWhiteSquare,
-    required this.position,
+
   });
+ 
+  String getBoardPostion(int row,int col){
+    return "${String.fromCharCode(65 + col)}${-row + 8}";
+  }
+  @override
+  Widget build(BuildContext context) {
+    // TODO: implement build
+    return Container(
+      color: isWhiteSquare ? Colors.white : Colors.black,
+      
+    );
+  }
 }
