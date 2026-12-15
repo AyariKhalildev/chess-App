@@ -1,3 +1,4 @@
+import 'package:chess_app/gameplay_services/gameplay_service.dart';
 import 'package:chess_app/utilits/chess_pieces/chess_piece.dart';
 import 'package:chess_app/utilits/chess_pieces/pawn.dart';
 import 'package:flutter/widgets.dart';
@@ -24,11 +25,10 @@ class  ChessBoardState extends State<ChessBoard>{
           final int row = index ~/ 8;
           final int col = index % 8;
           final bool isWhite = (row + col) % 2 == 0;
-
           
-          Pawn pawn = Pawn(isWhite: isWhite, rowPos: row, colPos: col);
+          dynamic piece = GameplayService.getDefaultPosition(row, col);
           
-          SqaureBoard sqaure = SqaureBoard(row: row,col : col,isWhiteSquare: isWhite, piece : pawn);
+          SqaureBoard sqaure = SqaureBoard(row: row,col : col,isWhiteSquare: isWhite, piece : piece);
           return GestureDetector(
             onTap: () {
              print(sqaure.getBoardPostion(row, col));
