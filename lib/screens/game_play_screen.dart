@@ -2,8 +2,10 @@ import 'dart:async';
 import 'dart:ffi';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:chess_app/gameplay_services/gameplay_service.dart';
 import 'package:chess_app/utilits/chessTimer/chess_timer.dart';
 import 'package:chess_app/utilits/chess_board/chess_board.dart';
+import 'package:chess_app/utilits/chess_pieces/chess_piece.dart';
 import 'package:flutter/material.dart';
 
 class GamePlayScreen extends StatefulWidget{
@@ -18,9 +20,17 @@ class GamePlayScreenState extends State<GamePlayScreen>{
   
   bool isGamePaused = false; 
   AudioPlayer audioPlayer = AudioPlayer();
-  List<List<bool>> board = List.generate(
-    8, 
-    (ind) => List.filled(8, ind <= 1 || ind >= 6));
+  List<dynamic> board = List.generate(
+    8,
+    (row){
+      return List.generate(
+        8, 
+        (col) {
+          return GameplayService.getDefaultPiece(row, col);
+        });
+    }
+  );
+  
     void TimerCountdown(){
       if(!isGameStarted){
         setState(() {
@@ -166,7 +176,10 @@ class GamePlayScreenState extends State<GamePlayScreen>{
               /*GestureDetector(
                 onTap: () {
                   switchTurn();
-                  print("the current turn is ${isWhiteTurn ?  "white" : "black"}");
+                  for(int i = 0;i < 8;i++){
+
+                    print(board[i]);
+                  }
                 },
                 child: Container(
                   height: 30,
@@ -176,7 +189,7 @@ class GamePlayScreenState extends State<GamePlayScreen>{
                     color: Colors.black
                   ),
                   child: Text(
-                    "switch turns",
+                    "show board",
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,

@@ -26,11 +26,12 @@ class  ChessBoardState extends State<ChessBoard>{
           final int col = index % 8;
           final bool isWhite = (row + col) % 2 == 0;
           
-          dynamic piece = GameplayService.getDefaultPosition(row, col);
+          dynamic piece = GameplayService.getDefaultPiece(row, col);
           
           SqaureBoard sqaure = SqaureBoard(row: row,col : col,isWhiteSquare: isWhite, piece : piece);
           return GestureDetector(
             onTap: () {
+            
              print(sqaure.getBoardPostion(row, col));
             },
             child: sqaure,

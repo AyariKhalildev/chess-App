@@ -8,7 +8,7 @@ import 'package:chess_app/utilits/chess_pieces/rook.dart';
 
 class  GameplayService {
   
-   static dynamic  getDefaultPosition(int row, int col){
+   static dynamic  getDefaultPiece(int row, int col){
     if(row == 1 || row == 6){
       return Pawn(isWhite: row == 1 , rowPos: row, colPos: col);
     }
