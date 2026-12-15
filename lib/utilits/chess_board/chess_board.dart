@@ -9,6 +9,33 @@ class ChessBoard extends StatefulWidget{
   State<ChessBoard> createState() => ChessBoardState();
 }
 class  ChessBoardState extends State<ChessBoard>{
+  ChessPiece? selectedPiece = null;
+   final List<dynamic> _board = List.generate(
+    8,
+    (row) => List.generate(
+        8, 
+        (col) =>  GameplayService.getDefaultPiece(row, col)
+      ));
+  void changePosition(int row,int col){
+      print("the row : $row the col $col");
+      setState(() {
+        
+        if(selectedPiece == null) {
+          selectedPiece = _board[row][col];
+          print("selected a piece"); 
+        
+        } else{
+          print("the moved piece position ${selectedPiece!.rowPos} ${selectedPiece!.colPos}");
+          int prevRow = selectedPiece!.rowPos;
+          int prevCol = selectedPiece!.colPos;
+          _board[row][col] = selectedPiece; 
+          _board[row][col].rowPos = row;
+          _board[row][col].colPos = col;
+          _board[prevRow][prevCol] = null;
+          selectedPiece = null;
+      }});
+    
+  }
   @override
   Widget build(BuildContext context) {
     return AspectRatio(
@@ -26,13 +53,13 @@ class  ChessBoardState extends State<ChessBoard>{
           final int col = index % 8;
           final bool isWhite = (row + col) % 2 == 0;
           
-          dynamic piece = GameplayService.getDefaultPiece(row, col);
+          dynamic piece = _board[row][col]; /*GameplayService.getDefaultPiece(row, col)*/
           
           SqaureBoard sqaure = SqaureBoard(row: row,col : col,isWhiteSquare: isWhite, piece : piece);
           return GestureDetector(
             onTap: () {
-            
-             print(sqaure.getBoardPostion(row, col));
+              changePosition(row, col);
+             print(GameplayService.getBoardPostion(row, col));
             },
             child: sqaure,
           );

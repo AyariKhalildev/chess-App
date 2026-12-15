@@ -17,19 +17,10 @@ class GamePlayScreenState extends State<GamePlayScreen>{
   ChessTimer Player2Timer = ChessTimer(minutesLeft: 2, secondsLeft: 0);
   bool isGameStarted = false;
   bool isWhiteTurn = true;
-  
+  ChessPiece? selectedPiece = null;
   bool isGamePaused = false; 
   AudioPlayer audioPlayer = AudioPlayer();
-  List<dynamic> board = List.generate(
-    8,
-    (row){
-      return List.generate(
-        8, 
-        (col) {
-          return GameplayService.getDefaultPiece(row, col);
-        });
-    }
-  );
+  
   
     void TimerCountdown(){
       if(!isGameStarted){
