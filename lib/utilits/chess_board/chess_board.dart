@@ -5,11 +5,16 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter/material.dart';
 import '../sqaureBoard/sqaure_board.dart';
 class ChessBoard extends StatefulWidget{
+  bool isGameRunning;
+
+  final ValueChanged<bool> changeTurn; 
+  ChessBoard({required this.isGameRunning,required this.changeTurn});
   @override
   State<ChessBoard> createState() => ChessBoardState();
 }
 class  ChessBoardState extends State<ChessBoard>{
   ChessPiece? selectedPiece = null;
+  bool isWhiteTurn = true;
    final List<dynamic> _board = List.generate(
     8,
     (row) => List.generate(
@@ -21,18 +26,39 @@ class  ChessBoardState extends State<ChessBoard>{
       setState(() {
         
         if(selectedPiece == null) {
-          selectedPiece = _board[row][col];
+          setState(() {
+            
+            selectedPiece = _board[row][col].isWhite == isWhiteTurn ?  _board[row][col] : null;
+            
+          });
+          
+          
           print("selected a piece"); 
         
         } else{
-          print("the moved piece position ${selectedPiece!.rowPos} ${selectedPiece!.colPos}");
-          int prevRow = selectedPiece!.rowPos;
-          int prevCol = selectedPiece!.colPos;
-          _board[row][col] = selectedPiece; 
-          _board[row][col].rowPos = row;
-          _board[row][col].colPos = col;
-          _board[prevRow][prevCol] = null;
-          selectedPiece = null;
+          if(_board[row][col] != null && selectedPiece!.isWhite == _board[row][col]!.isWhite){
+            setState(() {
+              selectedPiece = _board[row][col];
+              isWhiteTurn = !isWhiteTurn; 
+            });
+            
+            print("modifed the selected piece");
+          }
+          else{
+            print("the moved piece position ${selectedPiece!.rowPos} ${selectedPiece!.colPos}");
+            int prevRow = selectedPiece!.rowPos;
+            int prevCol = selectedPiece!.colPos;
+            setState(() {
+              _board[row][col] = selectedPiece; 
+              _board[row][col].rowPos = row;
+              _board[row][col].colPos = col;
+              _board[prevRow][prevCol] = null;
+              selectedPiece = null;
+              isWhiteTurn = !isWhiteTurn;
+              widget.changeTurn(isWhiteTurn); 
+            });
+            
+          }
       }});
     
   }
@@ -58,7 +84,9 @@ class  ChessBoardState extends State<ChessBoard>{
           SqaureBoard sqaure = SqaureBoard(row: row,col : col,isWhiteSquare: isWhite, piece : piece);
           return GestureDetector(
             onTap: () {
+              if(widget.isGameRunning)
               changePosition(row, col);
+              else print("the game is paused");
              print(GameplayService.getBoardPostion(row, col));
             },
             child: sqaure,

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ffi';
 
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:chess_app/gameplay_services/gameplay_service.dart';
 import 'package:chess_app/utilits/chessTimer/chess_timer.dart';
@@ -17,7 +18,7 @@ class GamePlayScreenState extends State<GamePlayScreen>{
   ChessTimer Player2Timer = ChessTimer(minutesLeft: 2, secondsLeft: 0);
   bool isGameStarted = false;
   bool isWhiteTurn = true;
-  ChessPiece? selectedPiece = null;
+  ChessPiece? selectedPiece;
   bool isGamePaused = false; 
   AudioPlayer audioPlayer = AudioPlayer();
   
@@ -30,7 +31,7 @@ class GamePlayScreenState extends State<GamePlayScreen>{
       }
       Timer.periodic(Duration(seconds: 1), (time) async {
           if(!isGamePaused){
-
+           print("current turn is ${isWhiteTurn ?  "white" : "black"}");
             if(Player1Timer.secondsLeft != 0 || Player1Timer.minutesLeft != 0){
               if((Player1Timer.minutesLeft == 1 && Player1Timer.secondsLeft == 0) || (Player2Timer.minutesLeft == 1 && Player2Timer.secondsLeft == 0) ){
                 await audioPlayer.play(AssetSource("soundEffects/timerSoundEffect.mp3"));
@@ -55,13 +56,19 @@ class GamePlayScreenState extends State<GamePlayScreen>{
                     }
                 }
               });
+            }else{
+              time.cancel();
+              setState(() {
+                isGameStarted = false;
+              });
+              
             }
           }
         });
       }
-    void switchTurn(){
+    void switchTurn(bool isWhite){
       setState(() {
-        isWhiteTurn = !isWhiteTurn;
+        isWhiteTurn = isWhite;
       });
     }
     void switchTheGameState(){
@@ -107,7 +114,7 @@ class GamePlayScreenState extends State<GamePlayScreen>{
               "assets/ChessAssets/chess_boards/board.png",
               
               ),*/
-            ChessBoard(),
+            ChessBoard(isGameRunning: !isGamePaused && isGameStarted , changeTurn: switchTurn),
             SizedBox(
               height: 20,
             ),
@@ -137,7 +144,8 @@ class GamePlayScreenState extends State<GamePlayScreen>{
               SizedBox(
                 height: 20,
               ),
-              GestureDetector(
+              if(!isGameStarted)
+              ...[GestureDetector(
                 
                 child: Container(
                   height: 30,
@@ -163,7 +171,7 @@ class GamePlayScreenState extends State<GamePlayScreen>{
               ),
               SizedBox(
                 height: 20,
-              ),
+              )],
               /*GestureDetector(
                 onTap: () {
                   switchTurn();
