@@ -31,7 +31,7 @@ class GamePlayScreenState extends State<GamePlayScreen>{
       }
       Timer.periodic(Duration(seconds: 1), (time) async {
           if(!isGamePaused){
-           print("current turn is ${isWhiteTurn ?  "white" : "black"}");
+    
             if(Player1Timer.secondsLeft != 0 || Player1Timer.minutesLeft != 0){
               if((Player1Timer.minutesLeft == 1 && Player1Timer.secondsLeft == 0) || (Player2Timer.minutesLeft == 1 && Player2Timer.secondsLeft == 0) ){
                 await audioPlayer.play(AssetSource("soundEffects/timerSoundEffect.mp3"));

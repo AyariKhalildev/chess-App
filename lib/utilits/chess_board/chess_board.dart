@@ -24,40 +24,31 @@ class  ChessBoardState extends State<ChessBoard>{
   void changePosition(int row,int col){
       print("the row : $row the col $col");
       setState(() {
-        
-        if(selectedPiece == null) {
-          setState(() {
-            
-            selectedPiece = _board[row][col].isWhite == isWhiteTurn ?  _board[row][col] : null;
-            
-          });
-          
-          
-          print("selected a piece"); 
-        
+        if(selectedPiece == null && _board[row][col] == null){
+          print("you didn't select a piece to move");
+        }
+        else if(selectedPiece == null) {
+          selectedPiece = _board[row][col].isWhite == isWhiteTurn ?  _board[row][col] : null;
+          GameplayService.checkIfIsValidMove(selectedPiece!,row,col,_board);
+          print("selected a piece");
         } else{
           if(_board[row][col] != null && selectedPiece!.isWhite == _board[row][col]!.isWhite){
-            setState(() {
-              selectedPiece = _board[row][col];
-              isWhiteTurn = !isWhiteTurn; 
-            });
-            
-            print("modifed the selected piece");
+            selectedPiece = _board[row][col];
+            isWhiteTurn = !isWhiteTurn;
           }
           else{
+            
             print("the moved piece position ${selectedPiece!.rowPos} ${selectedPiece!.colPos}");
             int prevRow = selectedPiece!.rowPos;
             int prevCol = selectedPiece!.colPos;
-            setState(() {
-              _board[row][col] = selectedPiece; 
-              _board[row][col].rowPos = row;
-              _board[row][col].colPos = col;
-              _board[prevRow][prevCol] = null;
-              selectedPiece = null;
-              isWhiteTurn = !isWhiteTurn;
-              widget.changeTurn(isWhiteTurn); 
-            });
             
+            _board[row][col] = selectedPiece; 
+            _board[row][col].rowPos = row;
+            _board[row][col].colPos = col;
+            _board[prevRow][prevCol] = null;
+            selectedPiece = null;
+            isWhiteTurn = !isWhiteTurn;
+            widget.changeTurn(isWhiteTurn);   
           }
       }});
     
