@@ -101,15 +101,16 @@ class  GameplayService {
         else{
           break;
         }
-        while(colLeft >= 0 && board[piece.rowPos][colLeft] == null){
-          moves.add((piece.rowPos,colLeft));
-          colLeft--;
-        }
-        while(colRight <= 7 && board[piece.rowPos][colRight] == null){
-          moves.add((piece.rowPos,colRight));
-          colRight++;
-        }
       }
+      while(colLeft >= 0 && board[piece.rowPos][colLeft] == null){
+        moves.add((piece.rowPos,colLeft));
+        colLeft--;
+      }
+      while(colRight <= 7 && board[piece.rowPos][colRight] == null){
+        moves.add((piece.rowPos,colRight));
+        colRight++;
+      }
+      
       //check available positions of the same column
       int rowDown = piece.rowPos - 1;
       int rowUp = piece.rowPos +  1;
