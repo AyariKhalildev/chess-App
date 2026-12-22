@@ -38,7 +38,7 @@ class  ChessBoardState extends State<ChessBoard>{
           selectedPiece = _board[row][col];
           print("changed the piece");
           moves =  GameplayService.checkIfIsValidMove(selectedPiece!,_board);
-          isWhiteTurn = !isWhiteTurn;
+         
         }
         else if(!moves.contains((row,col))){
           print('this move is unvalide');

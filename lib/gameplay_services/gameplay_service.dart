@@ -1,5 +1,7 @@
 
 
+import 'dart:math';
+
 import 'package:chess_app/utilits/chess_pieces/bishop.dart';
 import 'package:chess_app/utilits/chess_pieces/chess_piece.dart';
 import 'package:chess_app/utilits/chess_pieces/king.dart';
@@ -82,6 +84,66 @@ class  GameplayService {
         moves.add((piece.rowPos - 1,piece.colPos - 2)); 
       }
     }
+    else if(piece is Bishop){
+      int principalDiagonal = 1;
+      print("bishop");
+      while (piece.rowPos - principalDiagonal >= 0 && piece.colPos - principalDiagonal >= 0){
+        if(board[piece.rowPos - principalDiagonal][piece.colPos - principalDiagonal] == null){
+          moves.add((piece.rowPos - principalDiagonal,piece.colPos - principalDiagonal));
+        }
+        else if(board[piece.rowPos - principalDiagonal][piece.colPos - principalDiagonal]!.isWhite != piece.isWhite){
+          moves.add((piece.rowPos - principalDiagonal,piece.colPos - principalDiagonal));
+          break;
+        }
+        else{
+          break;
+        }
+        principalDiagonal++;
+      }
+      principalDiagonal = 1;
+      while(piece.rowPos + principalDiagonal <= 7 && piece.colPos + principalDiagonal <= 7){
+        if(board[piece.rowPos + principalDiagonal][piece.colPos + principalDiagonal] == null){
+          moves.add((piece.rowPos + principalDiagonal,piece.colPos + principalDiagonal));
+        }
+        else if(board[piece.rowPos + principalDiagonal][piece.colPos + principalDiagonal]!.isWhite != piece.isWhite){
+          moves.add((piece.rowPos + principalDiagonal,piece.colPos + principalDiagonal));
+          break;
+        }
+        else{
+          break;
+        }
+        principalDiagonal++;
+      }
+      int secondaryDiagonal = 1;
+      while(piece.rowPos - secondaryDiagonal >= 0 && piece.colPos + secondaryDiagonal <= 7){
+        if(board[piece.rowPos - secondaryDiagonal][piece.colPos + secondaryDiagonal] == null){
+          moves.add((piece.rowPos - secondaryDiagonal,piece.colPos + secondaryDiagonal));
+        }
+        else if(board[piece.rowPos - secondaryDiagonal][piece.colPos + secondaryDiagonal]!.isWhite != piece.isWhite){
+          moves.add((piece.rowPos - secondaryDiagonal,piece.colPos + secondaryDiagonal));
+          break;
+        }
+        else{
+          break;
+        }
+        secondaryDiagonal++;
+      }
+      secondaryDiagonal = 1;
+      while(piece.rowPos + secondaryDiagonal <= 7 && piece.colPos - secondaryDiagonal >= 0){
+        if(board[piece.rowPos + secondaryDiagonal][piece.colPos - secondaryDiagonal] == null){
+          moves.add((piece.rowPos + secondaryDiagonal,piece.colPos - secondaryDiagonal));
+        }
+        else if( board[piece.rowPos + secondaryDiagonal][piece.colPos - secondaryDiagonal]!.isWhite != piece.isWhite){
+          moves.add((piece.rowPos + secondaryDiagonal,piece.colPos - secondaryDiagonal));
+          break;
+
+        }
+        else{
+          break;
+        }
+        secondaryDiagonal++;
+      }
+    }
     else if(piece is Rook){
       //check available position in the same row 
       int colLeft = piece.colPos - 1;
@@ -137,7 +199,8 @@ class  GameplayService {
       while(rowUp <= 7 && board[rowUp][piece.colPos] == null){
         moves.add((rowUp,piece.colPos));
         rowUp++;
-        }
+      }
+      
       
     }
     print(moves); 
