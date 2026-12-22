@@ -4,6 +4,7 @@ import 'package:chess_app/utilits/chess_pieces/pawn.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter/material.dart';
 import '../sqaureBoard/sqaure_board.dart';
+import 'dart:collection';
 class ChessBoard extends StatefulWidget{
   bool isGameRunning;
 
@@ -15,6 +16,7 @@ class ChessBoard extends StatefulWidget{
 class  ChessBoardState extends State<ChessBoard>{
   ChessPiece? selectedPiece = null;
   bool isWhiteTurn = true;
+  HashSet<(int,int)> moves = HashSet<(int,int)>();
    final List<dynamic> _board = List.generate(
     8,
     (row) => List.generate(
@@ -22,6 +24,7 @@ class  ChessBoardState extends State<ChessBoard>{
         (col) =>  GameplayService.getDefaultPiece(row, col)
       ));
   void changePosition(int row,int col){
+
       print("the row : $row the col $col");
       setState(() {
         if(selectedPiece == null && _board[row][col] == null){
@@ -29,28 +32,32 @@ class  ChessBoardState extends State<ChessBoard>{
         }
         else if(selectedPiece == null) {
           selectedPiece = _board[row][col].isWhite == isWhiteTurn ?  _board[row][col] : null;
-          GameplayService.checkIfIsValidMove(selectedPiece!,row,col,_board);
-          print("selected a piece");
-        } else{
-          if(_board[row][col] != null && selectedPiece!.isWhite == _board[row][col]!.isWhite){
-            selectedPiece = _board[row][col];
-            isWhiteTurn = !isWhiteTurn;
-          }
-          else{
+          if(selectedPiece == null) return ;
+          moves =  GameplayService.checkIfIsValidMove(selectedPiece!,_board);
+        } else if(_board[row][col] != null && selectedPiece!.isWhite == _board[row][col]!.isWhite){
+          selectedPiece = _board[row][col];
+          print("changed the piece");
+          moves =  GameplayService.checkIfIsValidMove(selectedPiece!,_board);
+          isWhiteTurn = !isWhiteTurn;
+        }
+        else if(!moves.contains((row,col))){
+          print('this move is unvalide');
+        }
+        else{
             
-            print("the moved piece position ${selectedPiece!.rowPos} ${selectedPiece!.colPos}");
-            int prevRow = selectedPiece!.rowPos;
-            int prevCol = selectedPiece!.colPos;
+          print("the moved piece position ${selectedPiece!.rowPos} ${selectedPiece!.colPos}");
+          int prevRow = selectedPiece!.rowPos;
+          int prevCol = selectedPiece!.colPos;
             
-            _board[row][col] = selectedPiece; 
-            _board[row][col].rowPos = row;
-            _board[row][col].colPos = col;
-            _board[prevRow][prevCol] = null;
-            selectedPiece = null;
-            isWhiteTurn = !isWhiteTurn;
-            widget.changeTurn(isWhiteTurn);   
+          _board[row][col] = selectedPiece; 
+          _board[row][col].rowPos = row;
+          _board[row][col].colPos = col;
+          _board[prevRow][prevCol] = null;
+          selectedPiece = null;
+          isWhiteTurn = !isWhiteTurn;
+          widget.changeTurn(isWhiteTurn);   
           }
-      }});
+      });
     
   }
   @override
